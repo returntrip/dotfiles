@@ -1,0 +1,9 @@
+#!/bin/sh
+# drawio AppImage from the brew cask (ublue-os/tap/drawio).
+# The cask ships no `binary` artifact — only a .desktop entry — so there is no
+# `drawio` command on PATH without this wrapper. The AppImage path is stable
+# (not version-tagged), so it survives cask upgrades.
+#
+# Pass --no-sandbox if Electron's SUID sandbox fails on this host, e.g.:
+#   drawio --no-sandbox --export --format png -o out.png diagram.drawio
+exec env DESKTOPINTEGRATION=1 "$HOME/Applications/drawio.AppImage" "$@"
