@@ -32,6 +32,9 @@ packages:
     - 'ntfy'
     - 'openshift-cli'
     - 'opentofu'
+    # pandoc 3.14 is required by fleetops tools/docs-site/adoc2md.py; pinned in
+    # run_onchange_linux-install-packages (do not unpin / upgrade past 3.14)
+    - 'pandoc'
     - 'ripgrep'
     - 'shellcheck'
     - 'skaffold'
@@ -65,6 +68,8 @@ packages:
     - 'mise'
     - 'neovim'
     - 'ntfy'
+    # pandoc 3.14 required by fleetops tools/docs-site/adoc2md.py; pinned (do not unpin)
+    - 'pandoc'
     - 'ripgrep'
     - 'shellcheck'
     - 'sops'

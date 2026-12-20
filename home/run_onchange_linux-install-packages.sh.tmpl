@@ -30,4 +30,10 @@ brew {{ . | quote }}
 {{ end -}}
 {{ end -}}
 EOF
+# hold pandoc at the installed version — 3.14 is required by fleetops
+# tools/docs-site/adoc2md.py, otherwise it falls back to a podman container.
+{{ .brew_bin }}/brew pin pandoc >/dev/null 2>&1 || true
+if ! {{ .brew_bin }}/pandoc --version 2>/dev/null | head -1 | grep -q '^pandoc 3\.14'; then
+    echo "warning: pandoc is not 3.14; fleetops adoc2md.py will fall back to podman" >&2
+fi
 {{ end -}}
