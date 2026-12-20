@@ -98,6 +98,9 @@
     "restore_unsaved_buffers": true
   },
   "autosave": "on_focus_change",
+  "auto_install_extensions": {
+    "asciidoc": true
+  },
   {{- if .personal }}
   "ssh_connections": [
     {
